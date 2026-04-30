@@ -1,0 +1,14 @@
+{
+  "name": "projeto",
+  "version": "1.0.0",
+  "description": "Node.js Hello World minimalista para Azure DevOps Pipelines.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "lint": "eslint .",
+    "build": "echo \"Build completed\""
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1"
+  }
+}

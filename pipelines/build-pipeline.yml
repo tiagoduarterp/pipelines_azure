@@ -1,0 +1,47 @@
+parameters:
+  - name: repositoryAlias
+    type: string
+    default: self
+  - name: nodeVersion
+    type: string
+    default: '20.x'
+  - name: vmImage
+    type: string
+    default: ubuntu-latest
+  - name: workingDirectory
+    type: string
+    default: '.'
+  - name: installCmd
+    type: string
+    default: npm ci
+  - name: lintCmd
+    type: string
+    default: npm run lint
+  - name: buildCmd
+    type: string
+    default: npm run build
+
+jobs:
+  - job: Build
+    displayName: Install, lint and build
+    pool:
+      vmImage: ${{ parameters.vmImage }}
+    steps:
+      - checkout: ${{ parameters.repositoryAlias }}
+
+      - task: NodeTool@0
+        displayName: Use Node.js ${{ parameters.nodeVersion }}
+        inputs:
+          versionSpec: ${{ parameters.nodeVersion }}
+
+      - script: ${{ parameters.installCmd }}
+        displayName: Install dependencies
+        workingDirectory: ${{ parameters.workingDirectory }}
+
+      - script: ${{ parameters.lintCmd }}
+        displayName: Lint
+        workingDirectory: ${{ parameters.workingDirectory }}
+
+      - script: ${{ parameters.buildCmd }}
+        displayName: Build
+        workingDirectory: ${{ parameters.workingDirectory }}

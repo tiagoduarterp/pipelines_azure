@@ -1,0 +1,32 @@
+org_service_url       = "https://dev.azure.com/techconecta"
+personal_access_token = "substitua-por-um-pat"
+
+pipelines_project_name = "Pipelines"
+pipelines_repo_name    = "pipelines_templates"
+
+pipelines = {
+  solid_foundation = {
+    project_name = "Projetos"
+    name         = "solid-foundation-build"
+    yml_path     = "solid_foundation/azure-pipelines.yml"
+    branch_name  = "refs/heads/master"
+    queue_on_apply = false
+  }
+
+  # Exemplo para um futuro Azure DevOps Project chamado "Bolinha":
+  # bolinha = {
+  #   project_name = "Bolinha"
+  #   name         = "bolinha-build"
+  #   yml_path     = "bolinha/azure-pipelines.yml"
+  #   branch_name  = "refs/heads/main"
+  #   queue_on_apply = true
+  # }
+  #
+  # O YAML acima deve existir no repo central:
+# Pipelines/pipelines_templates -> bolinha/azure-pipelines.yml
+  #
+  # O pipeline sera criado e aparecera dentro do project "Bolinha".
+  # O arquivo YAML continuara vindo do project "Pipelines".
+  #
+  # Para criar de fato, descomente o bloco e crie o YAML correspondente.
+}

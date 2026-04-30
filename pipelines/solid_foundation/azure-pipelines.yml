@@ -1,0 +1,20 @@
+trigger: none
+
+resources:
+  repositories:
+    - repository: solid_foundation
+      type: git
+      name: Projetos/solid_foundation
+      ref: refs/heads/main
+      trigger:
+        branches:
+          include:
+            - main
+            - release/*
+
+extends:
+  template: ../build-pipeline.yml
+  parameters:
+    nodeVersion: '20.x'
+    repositoryAlias: solid_foundation
+    workingDirectory: $(Build.SourcesDirectory)

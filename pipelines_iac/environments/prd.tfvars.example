@@ -1,0 +1,15 @@
+org_service_url       = "https://dev.azure.com/techconecta"
+personal_access_token = "use-uma-variavel-de-ambiente-ou-secret"
+
+pipelines_project_name = "Pipelines"
+pipelines_repo_name    = "pipelines_templates"
+
+pipelines = {
+  solid_foundation = {
+    project_name   = "Projetos"
+    name           = "solid-foundation-build"
+    yml_path       = "solid_foundation/azure-pipelines.yml"
+    branch_name    = "refs/heads/master"
+    queue_on_apply = false
+  }
+}
